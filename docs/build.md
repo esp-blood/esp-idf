@@ -34,7 +34,7 @@ because the environment contains absolute paths.
 ```bash
 (
   set -eo pipefail
-  python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+  [[ $(python3 --version) == "Python 3.12."* ]]
   mkdir "$ESP_BLOOD_CACHE/idf"
   cd "$ESP_BLOOD_CACHE/idf"
   export IDF_TOOLS_PATH="$PWD/tools"
