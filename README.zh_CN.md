@@ -30,7 +30,23 @@ include("$ENV{ESP_BLOOD_IDF_ROOT}/blood.cmake")
 esp_blood_link(${COMPONENT_LIB} roundtrip "$ENV{ESP_BLOOD_LIB_DIR}")
 ```
 
-在固件中引入 `roundtrip.h` 并实现 `int32_t sdk_echo(int32_t value)` 回调。
+从应用入口调用导出函数，让链接器保留静态库中的实现。下面是最小的 `main.c` 示例。
+
+```c
+#include <stdint.h>
+#include "roundtrip.h"
+
+int32_t sdk_echo(int32_t value)
+{
+    return ~value;
+}
+
+void app_main(void)
+{
+    (void)roundtrip_echo(41);
+}
+```
+
 同一项目内每个包名只能导入一次。如果使用其他包，将 `roundtrip` 换成对应包名。
 头文件和静态库应来自同一次构建。适配器只检查文件是否存在。
 

@@ -82,7 +82,8 @@ export ESP_BLOOD_LIB_DIR="$(mktemp -d)"
 ```
 
 Add the [component calls](../README.md#link-an-esp32-s3-component) to
-an ESP-IDF project targeting ESP32-S3 and implement the callback.
+an ESP-IDF project targeting ESP32-S3 and use the accompanying `main.c`. A live call to `roundtrip_echo`
+retains the archive member and its callback in the final ELF.
 Run `idf.py build` from the project root in the same shell. Reconfigure
 the application after changing any path. Inspect the final ELF and linker
 map for `roundtrip_echo` and `sdk_echo`. Build success leaves runtime

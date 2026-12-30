@@ -33,8 +33,25 @@ include("$ENV{ESP_BLOOD_IDF_ROOT}/blood.cmake")
 esp_blood_link(${COMPONENT_LIB} roundtrip "$ENV{ESP_BLOOD_LIB_DIR}")
 ```
 
-Include `roundtrip.h` and supply the `int32_t sdk_echo(int32_t value)`
-callback in your firmware. Use each package name once per project.
+Call the export from the entry point so the linker pulls the implementation
+from the archive. A minimal `main.c` looks like this.
+
+```c
+#include <stdint.h>
+#include "roundtrip.h"
+
+int32_t sdk_echo(int32_t value)
+{
+    return ~value;
+}
+
+void app_main(void)
+{
+    (void)roundtrip_echo(41);
+}
+```
+
+Use each package name once per project.
 For a different package, replace `roundtrip` with its name. Keep the header
 and archive from the same build. The adapter checks file presence only.
 
